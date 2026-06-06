@@ -1,0 +1,67 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	margin: 0;
+	font-family: $font-sans;
+	font-size: 1rem;
+	line-height: 1.6;
+	color: $color-text;
+	background: $color-bg;
+}
+
+a {
+	color: $color-accent;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+
+	&:focus-visible {
+		@include focus-ring;
+	}
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+.screen-reader-text {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+}
+
+.skip-link:focus {
+	clip: auto;
+	clip-path: none;
+	height: auto;
+	width: auto;
+	position: fixed;
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 100000;
+	padding: 0.75rem 1rem;
+	background: $color-accent;
+	color: $color-bg;
+}

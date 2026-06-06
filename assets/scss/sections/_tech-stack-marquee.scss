@@ -1,0 +1,77 @@
+@use "../variables" as *;
+
+$tech-stack-marquee-bg: #f7f7f7;
+$tech-stack-marquee-ink: #010101;
+$tech-stack-marquee-dot: #9b1c1c;
+
+.section--tech-stack-marquee.tech-stack-marquee {
+	padding-block: 1.5625rem;
+	background: $tech-stack-marquee-bg;
+	color: $tech-stack-marquee-ink;
+}
+
+.tech-stack-marquee__viewport {
+	overflow: hidden;
+	width: 100%;
+}
+
+.tech-stack-marquee__inner {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	width: max-content;
+	// Collapse whitespace text nodes between flex children (they would widen the track and break -50% looping).
+	font-size: 0;
+	line-height: 0;
+	animation: tech-stack-marquee-scroll 55s linear infinite;
+	will-change: transform;
+	backface-visibility: hidden;
+}
+
+.tech-stack-marquee__group {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 1.25rem;
+	line-height: 1;
+}
+
+.tech-stack-marquee__cell {
+	display: inline-flex;
+	align-items: center;
+	gap: 1.25rem;
+}
+
+.tech-stack-marquee__label {
+	font-family: $font-sans;
+	font-size: 1.25rem;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	color: $tech-stack-marquee-ink;
+}
+
+.tech-stack-marquee__dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: $tech-stack-marquee-dot;
+	flex-shrink: 0;
+}
+
+@keyframes tech-stack-marquee-scroll {
+	0% {
+		transform: translate3d(0, 0, 0);
+	}
+
+	100% {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tech-stack-marquee__inner {
+		animation: none;
+		transform: translate3d(0, 0, 0);
+	}
+}

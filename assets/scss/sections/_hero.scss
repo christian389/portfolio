@@ -1,0 +1,146 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+$hero-ink: #010101;
+$hero-muted: #535353;
+$hero-available: #00d166;
+
+@keyframes hero-status-dot-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(0, 209, 102, 0.5);
+	}
+
+	70% {
+		box-shadow: 0 0 0 10px rgba(0, 209, 102, 0);
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 rgba(0, 209, 102, 0);
+	}
+}
+
+.section--hero {
+	background: #fff;
+	color: $hero-ink;
+	padding-top: clamp(2rem, 6vw, 4rem);
+	padding-bottom: 0;
+}
+
+.hero__inner {
+	display: grid;
+	gap: clamp(2rem, 5vw, 3rem);
+	align-items: center;
+	width: 100%;
+}
+
+@media (min-width: 60rem) {
+	.hero__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+		column-gap: clamp(1.25rem, 3vw, 2.5rem);
+		align-items: center;
+	}
+}
+
+.hero__intro {
+	text-align: center;
+
+	@media (min-width: 60rem) {
+		text-align: left;
+	}
+}
+
+.hero__title {
+	margin: 0 0 0.625rem;
+	font-size: clamp(2.25rem, 5vw, 4.0625rem);
+	font-weight: 600;
+	line-height: 1.05;
+	color: $hero-ink;
+}
+
+.hero__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+	color: $hero-ink;
+}
+
+.hero__status-dot {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: $hero-available;
+	flex-shrink: 0;
+	animation: hero-status-dot-pulse 2s ease-out infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
+.hero__figure {
+	margin: 0;
+	justify-self: center;
+	width: 100%;
+	max-width: 470px;
+}
+
+.hero__portrait {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.hero__panel {
+	text-align: center;
+
+	@media (min-width: 60rem) {
+		text-align: left;
+	}
+}
+
+.hero__lede {
+	margin: 0 0 clamp(1.5rem, 4vw, 3.125rem);
+	font-size: clamp(1.0625rem, 2vw, 1.25rem);
+	font-weight: 600;
+	line-height: 1.5;
+	color: $hero-muted;
+	max-width: 27rem;
+
+	@media (min-width: 60rem) {
+		margin-inline: 0;
+	}
+
+	@media (max-width: 59.99rem) {
+		margin-inline: auto;
+	}
+}
+
+.hero__cta {
+	margin: 0;
+}
+
+.section--hero .button--hero {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.9375rem 1.875rem;
+	background: $hero-ink;
+	color: #fff;
+	font-size: 1.125rem;
+	font-weight: 600;
+	border-radius: 0.625rem;
+	border: 2px solid transparent;
+	text-decoration: none;
+
+	&:hover {
+		filter: brightness(1.08);
+	}
+
+	&:focus-visible {
+		outline: 2px solid $hero-ink;
+		outline-offset: 3px;
+	}
+}
